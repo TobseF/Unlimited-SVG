@@ -26,11 +26,119 @@
 <h3 align="center">Unlimited SVG Works: Trace On — Projection of Visual Worlds into SVG-Anything.</h3>
 
 <div align="center">
+  <a href="#-desktop-ui-new-in-this-fork">
+    <img alt="Fork: Desktop UI added" src="https://img.shields.io/badge/FORK-Desktop%20UI%20added-ff6a00?style=for-the-badge&logo=qt&logoColor=white" />
+  </a>
+  <a href="UI_GUIDE.md">
+    <img alt="UI guide" src="https://img.shields.io/badge/Guide-UI__GUIDE.md-2ea44f?style=for-the-badge&logo=readthedocs&logoColor=white" />
+  </a>
+  <img alt="Windows" src="https://img.shields.io/badge/Windows-11-0078D4?style=for-the-badge&logo=windows11&logoColor=white" />
+</div>
+
+<br>
+
+> [!IMPORTANT]
+> **This fork adds a native desktop UI** with drag & drop, file picker and a **live SVG preview
+> that renders while the model is still drawing** — running fully local on your own GPU.
+> Jump to **[Desktop UI](#-desktop-ui-new-in-this-fork)** or read the **[UI guide](UI_GUIDE.md)**.
+> Everything below that section is the original upstream README.
+
+<div align="center">
 
 
 <img src="assets/unlimited-svg-case-studies.gif" width="100%" alt="Unlimited-SVG case studies" />
 
 </div>
+
+## 🖥️ Desktop UI (new in this fork)
+
+<p align="center">
+  <img src="assets/ui/live-preview.gif" width="100%" alt="Unlimited-SVG desktop UI drawing an SVG live: original image, live preview and streaming SVG code" />
+  <br>
+  <sub><i>Real recording on an RTX 4070 Ti SUPER: the preview fills in token by token while the SVG code streams on the right.</i></sub>
+</p>
+
+### ✨ Features
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>⚡ Live preview</h4>
+      Partial SVG is auto-closed and rendered several times per second, so you watch the image being drawn instead of waiting for the end.
+    </td>
+    <td width="50%" valign="top">
+      <h4>📂 Drag &amp; drop + file picker</h4>
+      Drop an image anywhere on the window, click the canvas, press <kbd>Ctrl</kbd>+<kbd>O</kbd> or pass a path on the command line.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h4>🧾 Streaming SVG code</h4>
+      The generated markup streams into a code pane that follows the output, with token count, elapsed time and tokens/s.
+    </td>
+    <td valign="top">
+      <h4>✂️ Crop to image aspect</h4>
+      The model draws on a square 2048 × 2048 canvas; one checkbox removes the padding so the SVG matches the original.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h4>🎛️ Sampling controls</h4>
+      Temperature and max tokens right in the toolbar — low for logos and diagrams, higher for photos.
+    </td>
+    <td valign="top">
+      <h4>💾 Auto-save, copy &amp; stop</h4>
+      Finished SVGs land in <code>outputs/</code>. Stop at any time and still copy or save the partial result.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <h4>🔒 Safe rendering</h4>
+      Generated SVG is displayed as an image, so it can neither run scripts nor load anything from the web.
+    </td>
+    <td valign="top">
+      <h4>🌍 English &amp; German</h4>
+      The UI follows your system language; override with <code>UNLIMITED_SVG_LANG=en|de</code>.
+    </td>
+  </tr>
+</table>
+
+### 📸 Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/ui/screenshot-live.png" alt="Generation in progress" /></td>
+    <td width="50%"><img src="assets/ui/screenshot.png" alt="Finished SVG" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>While drawing</sub></td>
+    <td align="center"><sub>Finished and saved</sub></td>
+  </tr>
+</table>
+
+### 🚀 Quick start (Windows)
+
+```powershell
+uv venv .venv-svg-hf --python 3.12
+uv pip install --python .venv-svg-hf\Scripts\python.exe torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+uv pip install --python .venv-svg-hf\Scripts\python.exe transformers==4.46.3 tokenizers==0.20.3 safetensors==0.8.0 pillow==13.0.0 einops==0.8.2 addict==2.4.0 easydict==1.14 accelerate==1.16.0 requests==2.34.2 huggingface_hub==0.36.0 matplotlib tqdm PySide6==6.12.1
+python svg_ui.py
+```
+
+Or just double-click **`start_ui.bat`**. The model (~6.7 GB) is downloaded on the first start.
+
+| Shortcut | Action |
+|---|---|
+| <kbd>Ctrl</kbd>+<kbd>O</kbd> | Open image |
+| <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | Generate |
+| <kbd>Esc</kbd> | Stop |
+| <kbd>Ctrl</kbd>+<kbd>S</kbd> | Save SVG |
+
+📖 **Full guide:** requirements, all options, performance and troubleshooting are in **[UI_GUIDE.md](UI_GUIDE.md)**.
+
+---
+
+<p align="center"><sub>⬇️ Original upstream README ⬇️</sub></p>
 
 
 ## Release
